@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            style="@style/ScreenTitle"
+            android:text="Health Sync Studio" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Intervals.icu → Runalyze · Strava · Drive"
+            android:textColor="@color/neon_mint"
+            android:textSize="13sp"
+            android:paddingTop="2dp"
+            android:paddingBottom="14dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <Button
+                android:id="@+id/openCredentials"
+                style="@style/OutlineAction"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="0dp"
+                android:layout_marginEnd="6dp"
+                android:text="🔑 Claves API" />
+
+            <Button
+                android:id="@+id/logs"
+                style="@style/OutlineAction"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="0dp"
+                android:layout_marginStart="6dp"
+                android:textColor="@color/neon_violet"
+                android:text="📋 Registros" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="Rango y destinos" />
+
+            <TextView
+                style="@style/Subtitle"
+                android:text="Días hacia atrás desde hoy (1–3650)"
+                android:paddingTop="2dp" />
+
+            <EditText
+                android:id="@+id/days"
+                style="@style/NeonInput"
+                android:inputType="number"
+                android:text="14"
+                android:hint="Días a sincronizar" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/useStrava"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:checked="true"
+                android:text="Actividades → Strava"
+                android:textColor="@color/text_primary" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/useRunalyzeActivities"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Actividades → Runalyze"
+                android:textColor="@color/text_primary" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/useRunalyzeHealth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Salud (VFC / FC / Sueño) → Runalyze"
+                android:textColor="@color/neon_mint" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/useDrive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="FIT → Carpeta local / Drive"
+                android:textColor="@color/text_primary" />
+
+            <Button
+                android:id="@+id/pickDrive"
+                style="@style/OutlineAction"
+                android:text="📁 Seleccionar carpeta destino" />
+
+            <TextView
+                android:id="@+id/driveUri"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:ellipsize="middle"
+                android:singleLine="true"
+                android:text="Sin carpeta seleccionada" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="Progreso de sincronización"
+                android:layout_marginBottom="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/activitiesProgress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:max="100"
+                        app:indicatorSize="76dp"
+                        app:trackThickness="7dp"
+                        app:indicatorColor="@color/neon_mint"
+                        app:trackColor="@color/surface_alt" />
+
+                    <TextView
+                        android:id="@+id/activitiesPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="0% (0/0)"
+                        android:textColor="@color/neon_mint"
+                        android:textStyle="bold"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Actividades"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/healthProgress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:max="100"
+                        app:indicatorSize="76dp"
+                        app:trackThickness="7dp"
+                        app:indicatorColor="@color/electric_cyan"
+                        app:trackColor="@color/surface_alt" />
+
+                    <TextView
+                        android:id="@+id/healthPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="0% (0/0)"
+                        android:textColor="@color/electric_cyan"
+                        android:textStyle="bold"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Salud (Runalyze)"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/sync"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/gradient_button"
+            android:text="SINCRONIZAR AHORA"
+            android:textColor="@color/bg"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="14dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="Estado y último resumen" />
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Listo para sincronizar"
+                android:textColor="@color/electric_cyan"
+                android:textSize="13sp"
+                android:textIsSelectable="true"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:id="@+id/summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
